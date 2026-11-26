@@ -7,7 +7,7 @@ pnpm i
 cat << 'EOS' > .env
 PORT=8080
 DISCORD_CLIENT_ID=
-DISCORD_CLIENT_SECRET=	
+DISCORD_CLIENT_SECRET=
 DISCORD_API_URL=https://discord.com/api/v10
 DISCORD_CDN_URL=https://cdn.discordapp.com
 COOKIE_NAME=PW_AUTH
