@@ -123,10 +123,13 @@ export const onConnection = (
 	webSocket: WebSocket,
 	request: IncomingMessage,
 ) => {
+	console.log('websocket connection', request.rawHeaders);
+
 	let isAlive: boolean = true;
 
 	const userSnowflake = verifyUserSnowflake(request.headers.cookie);
 	if (userSnowflake == null) {
+		console.log('bad websocket request');
 		webSocket.close(1008, 'Unauthorized');
 		return;
 	}

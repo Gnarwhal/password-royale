@@ -15,17 +15,25 @@ export const HTTPS_KEY_FILE_PATH = process.env.HTTPS_KEY_FILE_PATH as
 	| string
 	| undefined;
 export const INSECURE_MODE = process.env.INSECURE_MODE === 'true';
+export const APP_ORIGIN = process.env.APP_ORIGIN as string | undefined;
 
-console.log({
+const redactSecret = (value: string): string => {
+	if (value.length <= 4) return '********'
+	const last4 = value.slice(-4);
+	return `****${last4}`;
+}
+
+console.log('variables', {
 	PORT,
 	DISCORD_CLIENT_ID,
-	DISCORD_CLIENT_SECRET,
+	DISCORD_CLIENT_SECRET: redactSecret(DISCORD_CLIENT_SECRET),
 	DISCORD_API_URL,
 	DISCORD_CDN_URL,
 	COOKIE_NAME,
-	COOKIE_SECRET,
+	COOKIE_SECRET: redactSecret(COOKIE_SECRET),
 	NODE_ENV,
 	HTTPS_CERT_FILE_PATH,
 	HTTPS_KEY_FILE_PATH,
 	INSECURE_MODE,
+	APP_ORIGIN,
 });

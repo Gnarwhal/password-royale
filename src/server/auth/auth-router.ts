@@ -1,6 +1,7 @@
 import { Router, Request } from 'express';
 import { Database } from '../database/index.js';
 import {
+	APP_ORIGIN,
 	DISCORD_API_URL,
 	DISCORD_CDN_URL,
 	DISCORD_CLIENT_ID,
@@ -110,6 +111,7 @@ router.get('/spoof', (req, res) => {
 });
 
 const getRequestOrigin = (req: Request): string => {
+	if (APP_ORIGIN != null) return APP_ORIGIN;
 	return req.protocol + '://' + req.host;
 };
 

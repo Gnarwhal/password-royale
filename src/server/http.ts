@@ -26,6 +26,9 @@ if (httpsServer != null) {
 	const httpsWebSocketServer = new WebSocketServer({
 		server: httpsServer,
 	});
+	httpsWebSocketServer.on('error', (err) => {
+		console.error(err);
+	});
 	httpsWebSocketServer.on('connection', onConnection);
 }
 
