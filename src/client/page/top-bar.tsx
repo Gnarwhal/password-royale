@@ -1,9 +1,9 @@
-import React from 'react';
+import * as React from 'react';
 import { APIUser, leaveMessage } from '../../shared/api.js';
 import * as style from './top-bar.css.js';
 import { sendSocketMessage } from '../client-socket.js';
 import { mainActions, useMainStore } from '../store.js';
-import clsx from 'clsx';
+import { clsx } from 'clsx';
 import { getAvatarPath } from '../../shared/asset-path.js';
 import { navigate } from '../nav.js';
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import * as React from 'react';
 import {
 	APIUser,
 	BINARY_PAYLOAD_LIMIT,
@@ -13,7 +13,7 @@ import { original } from 'immer';
 import * as generalStyle from '../util.css.js';
 import * as style from './editor-page.css.js';
 import { TopBar } from './top-bar.js';
-import clsx from 'clsx';
+import { clsx } from 'clsx';
 import * as themeStyle from '../theme.css.js';
 import { encodeBinary } from '../../shared/protocol.js';
 import { parseOptionsCode } from '../../shared/options.js';

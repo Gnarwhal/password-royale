@@ -6,7 +6,7 @@
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
 		"gen-cookie": "dotenv -e .env -- pnpm tsx script/spoof.ts",
-		"build": "tsc --project src/server/tsconfig.json && vite build",
+		"build": "NODE_ENV=production tsc --project src/server/tsconfig.json && NODE_ENV=production vite build",
 		"start:dev": "tsx watch --exclude node_modules --inspect=0 src/server/server.ts"
 	},
 	"keywords": [],

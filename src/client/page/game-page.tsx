@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import * as React from 'react';
 import {
 	APIGame,
 	UNKNOWN_AVATAR_PATH,
@@ -17,7 +17,7 @@ import boot from '../assets/boot.svg?raw';
 import hammer from '../assets/hammer.svg?raw';
 import { Icon } from '../icon.js';
 import * as style from './game-page.css.js';
-import clsx from 'clsx';
+import { clsx } from 'clsx';
 import * as themeStyle from '../theme.css.js';
 import * as generalStyle from '../util.css.js';
 import { mainActions } from '../store.js';
@@ -238,7 +238,7 @@ const FoundGame = ({
 	const [timeLeft, setTimeLeft] = useImmer<number | undefined>(undefined);
 	const timer = React.useRef<number | undefined>(undefined);
 	const roundEndTime = game?.roundEndTime ?? undefined;
-	useEffect(() => {
+	React.useEffect(() => {
 		window.clearInterval(timer.current);
 
 		if (roundEndTime == null) {

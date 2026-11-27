@@ -69,7 +69,14 @@ if (NODE_ENV === 'development') {
 	});
 	app.use(viteApp.middlewares);
 } else {
-	app.use(express.static('dist/public', { index: false }));
+	app.use(
+		express.static('dist/public', {
+			index: false,
+			cacheControl: true,
+			maxAge: 864000000,
+			immutable: true,
+		}),
+	);
 
 	app.get('/{*path}.{:ext}', (req, res) => res.sendStatus(404));
 

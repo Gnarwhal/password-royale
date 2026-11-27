@@ -1,8 +1,8 @@
-import React from 'react';
+import * as React from 'react';
 import { LOGGING_IN, LoggingIn, useMainStore } from '../store.js';
 import * as themeStyle from '../theme.css.js';
 import * as style from './login-page.css.js';
-import clsx from 'clsx';
+import { clsx } from 'clsx';
 import { Link } from '../nav.js';
 
 export const LoginPage = () => {

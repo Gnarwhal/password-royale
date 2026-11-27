@@ -1,6 +1,6 @@
-import React, { HTMLAttributes, useSyncExternalStore } from 'react';
+import * as React from 'react';
 import * as style from './nav.css.js';
-import clsx from 'clsx';
+import { clsx } from 'clsx';
 
 export const useNav = (): string[] => {
 	return React.useContext(navContext);
@@ -45,7 +45,7 @@ export const navigate = (pathname: string) => {
 };
 
 export const NavProvider = ({ children }: { children?: React.ReactNode }) => {
-	const path = useSyncExternalStore(subscribePath, getPath);
+	const path = React.useSyncExternalStore(subscribePath, getPath);
 
 	React.useEffect(() => {
 		const onPopState = () => {
@@ -68,7 +68,7 @@ export const Link = ({
 }: {
 	children?: React.ReactNode;
 	to: string;
-} & HTMLAttributes<HTMLSpanElement>) => {
+} & React.HTMLAttributes<HTMLSpanElement>) => {
 	const onClick = () => {
 		navigate(to);
 	};

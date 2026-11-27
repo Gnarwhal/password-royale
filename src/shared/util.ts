@@ -1,4 +1,4 @@
-import z from 'zod';
+import * as z from 'zod';
 
 export const removeFromArray = <T>(array: T[], element: T): void => {};
 

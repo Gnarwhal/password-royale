@@ -1,4 +1,4 @@
-import React from 'react';
+import * as React from 'react';
 import { useImmer } from 'use-immer';
 import {
 	APIUser,
@@ -12,7 +12,7 @@ import { TopBar } from './top-bar.js';
 import * as style from './menu-page.css.js';
 import * as generalStyle from '../util.css.js';
 import * as themeStyle from '../theme.css.js';
-import clsx from 'clsx';
+import { clsx } from 'clsx';
 import { mainActions } from '../store.js';
 import { navigate } from '../nav.js';
 

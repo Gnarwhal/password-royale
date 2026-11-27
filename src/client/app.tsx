@@ -1,4 +1,4 @@
-import React from 'react';
+import * as React from 'react';
 import { LOGGING_IN, useMainStore } from './store.js';
 import { MenuPage } from './page/menu-page.js';
 import { GamePage } from './page/game-page.js';
