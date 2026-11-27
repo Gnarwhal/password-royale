@@ -35,6 +35,7 @@ export type InternalGame = Omit<
 	ruleScheme: RuleScheme;
 	bannedUserSnowflakes: Set<string>;
 	connections: Set<Connection>;
+	roundTimeout: NodeJS.Timeout | undefined;
 };
 
 export const userMap = new Map<string, InternalUser>();

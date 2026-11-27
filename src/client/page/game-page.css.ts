@@ -231,3 +231,10 @@ export const passwordInput = style([
 		paddingInline: '0.5ch',
 	},
 ]);
+
+export const timer = style([
+	emphasis,
+	{
+		fontFamily: 'monospace',
+	},
+]);

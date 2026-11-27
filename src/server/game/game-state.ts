@@ -159,6 +159,7 @@ const updateSubmission = (
 const moveToReveal = (game: InternalGame) => {
 	game.phase = 'reveal';
 	game.roundEndTime = null;
+	resetGameTimeout(game);
 
 	for (const player of game.players) {
 		const playerSubmission = getPlayerSubmission(
@@ -213,6 +214,7 @@ export const createGame = (host: InternalUser): InternalGame => {
 		timestamp: Date.now(),
 		ruleScheme: generateRuleScheme(),
 		connections: new Set(),
+		roundTimeout: undefined,
 	};
 	++numGames;
 	Database.incrementGameCount();
@@ -224,6 +226,13 @@ export const createGame = (host: InternalUser): InternalGame => {
 	return game;
 };
 
+const resetGameTimeout = (game: InternalGame): void => {
+	if (game.roundTimeout != null) {
+		clearTimeout(game.roundTimeout);
+	}
+	game.roundTimeout = undefined;
+};
+
 export const resetGame = (game: InternalGame): void => {
 	game.phase = 'pregame';
 	game.roundEndTime = null;
@@ -233,6 +242,7 @@ export const resetGame = (game: InternalGame): void => {
 	game.winnerSnowflake = null;
 	game.numRounds = GAME_NUM_ROUNDS;
 	game.ruleScheme = generateRuleScheme();
+	resetGameTimeout(game);
 	for (const player of game.players) {
 		player.isAlive = true;
 		player.kills = 0;
@@ -324,10 +334,8 @@ export const advanceGame = (game: InternalGame): void => {
 	const roundTime = INITIAL_TIME + TIME_PER_RULE * game.rules.length;
 
 	game.roundEndTime = Date.now() + roundTime;
-	setTimeout(() => {
-		if (game.roundNumber !== roundNumber || game.phase !== 'submitting')
-			return;
-
+	resetGameTimeout(game);
+	game.roundTimeout = setTimeout(() => {
 		moveToReveal(game);
 		notifyGame({ games: [game], isReset: false });
 	}, roundTime);

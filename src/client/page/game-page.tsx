@@ -271,7 +271,7 @@ const FoundGame = ({
 								{hasSubmitted
 									? 'Submitted '
 									: 'Submit your password now '}
-								<span className={style.emphasis}>
+								<span className={style.timer}>
 									{timeString}
 								</span>
 								{` Round ${game.roundNumber + 1} of ${game.numRounds}`}

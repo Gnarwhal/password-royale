@@ -69,6 +69,7 @@ const testGame: InternalGame = {
 	timestamp: 0,
 	winnerSnowflake: null,
 	connections: new Set(),
+	roundTimeout: undefined,
 };
 testPlayer.game = testGame;
 
