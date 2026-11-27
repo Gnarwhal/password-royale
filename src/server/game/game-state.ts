@@ -4,7 +4,6 @@ import {
 	Submission,
 	SubmissionFail,
 } from '../../shared/api.js';
-import { bitScramble, intToGameCode } from '../game-code.js';
 import { spaceship } from '../../shared/util.js';
 import {
 	codeToGame,
@@ -17,10 +16,13 @@ import { notifyGame } from './game-socket.js';
 import { Database } from '../database/index.js';
 import { generateRuleScheme } from '../rule/rule-scheme.js';
 import { RequestError } from '../error.js';
+import { CodeMap } from '../code-map/index.js';
 
 export const INITIAL_TIME = 1 * 60 * 1000;
 export const TIME_PER_RULE = 5 * 1000;
 export const GAME_NUM_ROUNDS = 8;
+
+export const codeMap: CodeMap.CodeMap = CodeMap.create();
 
 export let numGames: number = Database.getGameCount();
 
@@ -198,7 +200,7 @@ const statusToOrder = {
 /* ========================================== actions ========================================== */
 
 export const createGame = (host: InternalUser): InternalGame => {
-	const code = intToGameCode(bitScramble(numGames));
+	const code = CodeMap.insertRandom(codeMap);
 	const game: InternalGame = {
 		code,
 		host: undefined as unknown as InternalPlayer,
@@ -268,6 +270,12 @@ export const joinGame = (
 	return player;
 };
 
+export const destroyGame = (game: InternalGame) => {
+	CodeMap.remove(codeMap, game.code);
+	games.remove(game);
+	codeToGame.delete(game.code);
+};
+
 export const leaveGame = (player: InternalPlayer): void => {
 	const { game } = player;
 	if (game.phase === 'pregame') {
@@ -279,8 +287,7 @@ export const leaveGame = (player: InternalPlayer): void => {
 		}
 
 		if (game.players.isEmpty()) {
-			games.remove(game);
-			codeToGame.delete(game.code);
+			destroyGame(game);
 		}
 	}
 };

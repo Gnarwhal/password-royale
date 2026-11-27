@@ -46,6 +46,7 @@ import {
 	toAPIGame,
 	bootPlayer,
 	getAllGameHeaders,
+	destroyGame,
 } from './game-state.js';
 import { Database } from '../database/index.js';
 import crypto from 'node:crypto';
@@ -123,13 +124,10 @@ export const onConnection = (
 	webSocket: WebSocket,
 	request: IncomingMessage,
 ) => {
-	console.log('websocket connection', request.rawHeaders);
-
 	let isAlive: boolean = true;
 
 	const userSnowflake = verifyUserSnowflake(request.headers.cookie);
 	if (userSnowflake == null) {
-		console.log('bad websocket request');
 		webSocket.close(1008, 'Unauthorized');
 		return;
 	}
@@ -439,9 +437,8 @@ export const garbageCollectorLoop = () => {
 			}
 		}
 		if (!isGood) {
-			games.splice(i, 1);
+			destroyGame(game);
 			--i;
-			codeToGame.delete(game.code);
 		}
 	}
 };

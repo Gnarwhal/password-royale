@@ -24,7 +24,7 @@ export const App = () => {
 		return <MenuPage user={user} />;
 	} else if (firstPart === 'login') {
 		return <LoginPage />;
-	} else if (firstPart === 'game' && secondPart?.length === 7) {
+	} else if (firstPart === 'game' && secondPart?.length === 4) {
 		if (user == null) return <LoadingPage />;
 		return <GamePage user={user} code={secondPart.toUpperCase()} />;
 	} else if (firstPart === 'editor') {

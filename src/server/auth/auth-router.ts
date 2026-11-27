@@ -8,7 +8,6 @@ import {
 	DISCORD_CLIENT_SECRET,
 	INSECURE_MODE,
 } from '../variables.js';
-import crypto from 'node:crypto';
 import { newRandomSnowflake } from '../snowflake.js';
 import { getUserInfo } from './auth-util.js';
 

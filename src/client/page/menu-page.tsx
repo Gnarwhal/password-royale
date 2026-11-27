@@ -81,7 +81,7 @@ export const MenuPage = ({ user }: { user: APIUser }) => {
 		navigate(`/game/${code}`);
 	};
 
-	const canSubmitGameCode = !isLoading && gameCode.length === 7;
+	const canSubmitGameCode = !isLoading && gameCode.length === 4;
 
 	return (
 		<div className={clsx(style.menuPage, themeStyle.darkTheme)}>
@@ -152,6 +152,6 @@ export const MenuPage = ({ user }: { user: APIUser }) => {
 const normalizeGameCode = (str: string): string => {
 	str = str.toUpperCase();
 	str = str.replace(/[^A-Z0-9]/, '');
-	if (str.length > 7) str = str.slice(0, 7);
+	if (str.length > 4) str = str.slice(0, 4);
 	return str;
 };

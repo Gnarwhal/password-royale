@@ -3,7 +3,7 @@
 # install packages
 pnpm i
 
-# create
+# create .env file
 cat << 'EOS' > .env
 PORT=8080
 DISCORD_CLIENT_ID=

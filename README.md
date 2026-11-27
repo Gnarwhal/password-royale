@@ -30,5 +30,7 @@ COOKIE_SECRET=bQX2VXopY11IftFGrBJF+N1i0a4124HYeInSReyfWNzfm35p
 NODE_ENV=development
 ```
 
+<small>These are not real values</small>
+
 - Run `pnpm start:dev`.
 - Open `http://localhost:8080` in your browser.

@@ -1,39 +1,34 @@
-export const PORT = Number(process.env.PORT);
-export const SSL_PORT = Number(process.env.SSL_PORT);
-export const DISCORD_CLIENT_ID = process.env.DISCORD_CLIENT_ID as string;
-export const DISCORD_CLIENT_SECRET = process.env
-	.DISCORD_CLIENT_SECRET as string;
-export const DISCORD_API_URL = process.env.DISCORD_API_URL as string;
-export const DISCORD_CDN_URL = process.env.DISCORD_CDN_URL as string;
-export const COOKIE_NAME = process.env.COOKIE_NAME as string;
-export const COOKIE_SECRET = process.env.COOKIE_SECRET as string;
-export const NODE_ENV = process.env.NODE_ENV as string;
-export const HTTPS_CERT_FILE_PATH = process.env.HTTPS_CERT_FILE_PATH as
-	| string
-	| undefined;
-export const HTTPS_KEY_FILE_PATH = process.env.HTTPS_KEY_FILE_PATH as
-	| string
-	| undefined;
-export const INSECURE_MODE = process.env.INSECURE_MODE === 'true';
-export const APP_ORIGIN = process.env.APP_ORIGIN as string | undefined;
+import { checkVariables, variable } from './variables-helper.js';
 
-const redactSecret = (value: string): string => {
-	if (value.length <= 4) return '********'
-	const last4 = value.slice(-4);
-	return `****${last4}`;
-}
+process.loadEnvFile(process.env.ENV_FILE ?? '.env');
 
-console.log('variables', {
-	PORT,
-	DISCORD_CLIENT_ID,
-	DISCORD_CLIENT_SECRET: redactSecret(DISCORD_CLIENT_SECRET),
-	DISCORD_API_URL,
-	DISCORD_CDN_URL,
-	COOKIE_NAME,
-	COOKIE_SECRET: redactSecret(COOKIE_SECRET),
-	NODE_ENV,
-	HTTPS_CERT_FILE_PATH,
-	HTTPS_KEY_FILE_PATH,
-	INSECURE_MODE,
-	APP_ORIGIN,
+export const PORT = variable('PORT', { required: true, type: 'number' });
+export const SSL_PORT = variable('SSL_PORT', { type: 'number' });
+export const DISCORD_CLIENT_ID = variable('DISCORD_CLIENT_ID', {
+	required: true,
+	secret: true,
 });
+export const DISCORD_CLIENT_SECRET = variable('DISCORD_CLIENT_SECRET', {
+	required: true,
+	secret: true,
+});
+export const DISCORD_API_URL = variable('DISCORD_API_URL', {
+	required: true,
+});
+export const DISCORD_CDN_URL = variable('DISCORD_CDN_URL', {
+	required: true,
+});
+export const COOKIE_NAME = variable('COOKIE_NAME', {
+	required: true,
+});
+export const COOKIE_SECRET = variable('COOKIE_SECRET', {
+	required: true,
+	secret: true,
+});
+export const NODE_ENV = variable('NODE_ENV');
+export const HTTPS_CERT_FILE_PATH = variable('HTTPS_CERT_FILE_PATH');
+export const HTTPS_KEY_FILE_PATH = variable('HTTPS_KEY_FILE_PATH');
+export const INSECURE_MODE = variable('INSECURE_MODE', { type: 'boolean' });
+export const APP_ORIGIN = variable('APP_ORIGIN');
+
+checkVariables();
